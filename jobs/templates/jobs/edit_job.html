@@ -1,0 +1,28 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Edit Job | Job Board{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Edit Job Posting</h1>
+    <p>Update the details of your job opportunity.</p>
+</div>
+
+<div class="form-card">
+    <h2>{{ job.title }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <p>
+        <a href="{% url 'job_list' %}">Cancel and Return to Job Board</a>
+    </p>
+</div>
+
+{% endblock %}

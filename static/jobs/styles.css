@@ -1,0 +1,255 @@
+
+/* General page styling */
+* {
+    box-sizing: border-box;
+}
+
+.site-body {
+    margin: 0;
+    background-color: #eef2f8;
+    color: #25324b;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+/* Navigation */
+.site-header {
+    background: linear-gradient(135deg, #172554, #1e40af);
+    color: white;
+    padding: 18px 30px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.site-nav {
+    max-width: 1150px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-logo {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #bfdbfe;
+}
+
+.nav-signup {
+    background-color: #3b82f6;
+    padding: 9px 17px;
+    border-radius: 8px;
+}
+
+.nav-button {
+    background-color: #334f91;
+    border: none;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+/* Main content */
+.page-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 22px;
+}
+
+/* Page headings */
+.page-heading {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    padding: 45px 35px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+    box-shadow: 0 6px 18px rgba(30, 64, 175, 0.2);
+}
+
+.page-heading h1 {
+    font-size: 34px;
+    margin: 0 0 10px;
+}
+
+.page-heading p {
+    color: #dbeafe;
+    margin: 0;
+    font-size: 17px;
+}
+
+/* Job listings */
+.job-card {
+    background-color: white;
+    border: 1px solid #dce5f2;
+    border-left: 5px solid #3b82f6;
+    border-radius: 12px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(15, 23, 42, 0.12);
+}
+
+.job-card h2 {
+    color: #1e3a8a;
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.job-card p {
+    margin: 9px 0;
+}
+
+.job-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.job-actions a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Buttons */
+.primary-button,
+.form-card button {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white !important;
+    border: none;
+    padding: 11px 19px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.primary-button:hover,
+.form-card button:hover {
+    background-color: #1d4ed8;
+}
+
+.job-actions a {
+    background-color: #e8efff;
+    color: #1e40af;
+    padding: 8px 13px;
+    border-radius: 7px;
+}
+
+.job-actions a:hover {
+    background-color: #d5e3ff;
+}
+
+/* Forms */
+.form-card {
+    background-color: white;
+    border: 1px solid #dce5f2;
+    border-radius: 13px;
+    padding: 32px;
+    max-width: 700px;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+}
+
+.form-card p {
+    margin-bottom: 20px;
+}
+
+.form-card label {
+    display: block;
+    font-weight: bold;
+    color: #334155;
+    margin-bottom: 5px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font: inherit;
+    background-color: #f8fafc;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* General links */
+.page-container a {
+    color: #2563eb;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .page-container {
+        margin: 24px auto;
+        padding: 0 14px;
+    }
+
+    .page-heading {
+        padding: 28px 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .job-card,
+    .form-card {
+        padding: 19px;
+    }
+
+    .job-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

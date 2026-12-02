@@ -1,0 +1,52 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Applications | Job Board{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Job Applications</h1>
+    <p>Review the candidates who applied for your position.</p>
+</div>
+
+<div class="form-card">
+    <h2>{{ job.title }}</h2>
+    <p><strong>Company:</strong> {{ job.company }}</p>
+
+    <hr>
+
+    {% for application in applications %}
+        <div class="job-card">
+            <h3>{{ application.candidate.username }}</h3>
+
+            <p><strong>Applied:</strong> {{ application.applied_at }}</p>
+
+            <p><strong>Cover Letter:</strong></p>
+            <p>{{ application.cover_letter }}</p>
+
+            <p><strong>Current Status:</strong> {{ application.get_status_display }}</p>
+
+            <form method="POST" action="{% url 'update_application_status' application.id %}">
+                {% csrf_token %}
+
+                <label for="status-{{ application.id }}">Update Status:</label>
+
+                <select name="status" id="status-{{ application.id }}">
+                    {% for value, label in application.STATUS %}
+                        <option value="{{ value }}" {% if application.status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+    {% empty %}
+        <p>No applications have been submitted for this job yet.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'job_list' %}">Back to Job Board</a></p>
+</div>
+
+{% endblock %}

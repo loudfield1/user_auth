@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Job Board{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'jobs/styles.css' %}">
+</head>
+<body class="site-body">
+    <header class="site-header">
+        <nav class="site-nav">
+            <a class="site-logo" href="{% url 'job_list' %}">
+                Job Board
+            </a>
+
+            <div class="nav-links">
+                <a href="{% url 'job_list' %}">Browse Jobs</a>
+
+                {% if user.is_authenticated %}
+                    {% if user.groups.all %}
+                        {% if user.groups.all.0.name == "Employer" %}
+                            <a href="{% url 'create_job' %}">
+                                Post a Job
+                            </a>
+                        {% endif %}
+                    {% endif %}
+
+                    <form class="logout-form" method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-button" type="submit">
+                            Log Out
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Log In</a>
+                    <a class="nav-signup" href="{% url 'signup' %}">
+                        Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+{% extends "jobs/base.html" %}
+
+{% block title %}Create a Job | Job Board{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Create a Job Posting</h1>
+    <p>Find the right person for your next opportunity.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Post Job</button>
+    </form>
+
+    <p>
+        <a href="{% url 'job_list' %}">Back to Job Board</a>
+    </p>
+</div>
+
+{% endblock %}

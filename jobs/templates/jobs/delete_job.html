@@ -1,0 +1,33 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Delete Job | Job Board{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Delete Job Posting</h1>
+    <p>Confirm whether you want to remove this job listing.</p>
+</div>
+
+<div class="form-card">
+    <h2>Are you sure?</h2>
+
+    <p>
+        You are about to delete
+        <strong>{{ job.title }}</strong>
+        at <strong>{{ job.company }}</strong>.
+    </p>
+
+    <p>This action cannot be undone.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete Job</button>
+    </form>
+
+    <p>
+        <a href="{% url 'job_list' %}">Cancel and Return to Job Board</a>
+    </p>
+</div>
+
+{% endblock %}

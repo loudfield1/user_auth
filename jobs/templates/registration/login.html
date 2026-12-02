@@ -1,0 +1,29 @@
+{% extends "jobs/base.html" %}
+
+{% block title %}Log In | Job Board{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Welcome Back!</h1>
+    <p>Log in to access your Job Board account.</p>
+</div>
+
+<div class="form-card">
+    <h2>Account Login</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Log In</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'signup' %}">Create an Account</a>
+    </p>
+</div>
+
+{% endblock %}
